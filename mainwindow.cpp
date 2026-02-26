@@ -10,11 +10,11 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
     loadTasks();   // ← načtení při startu
-    studyTime =QDateTime(QDate::currentDate().addDays(1),QTime(15,0));
+    studyTime = QDateTime::currentDateTime().addSecs(5);
 
     timer = new QTimer(this);
     connect(timer, &QTimer::timeout,this,&MainWindow::checkTime);
-    timer->start(60000); //kazdou minutu
+    timer->start(1000); //kazdou secundu
 }
 
 MainWindow::~MainWindow()
@@ -56,6 +56,8 @@ void MainWindow::on_addButton_clicked()
         ui->ukol->clear();
         saveTasks();   // ← automatické ukládání
     }
+
+
 }
 
 void MainWindow::on_deleteButton_clicked()
@@ -80,9 +82,16 @@ void MainWindow::on_seznam_itemDoubleClicked(QListWidgetItem *item)
 
 void MainWindow::checkTime()
 {
-    if(QDateTime::currentDateTime() >= studyTime){
+    /*if(QDateTime::currentDateTime() >= studyTime){
         QMessageBox::information(this,"Čas se učit", "Je čas se učit");
     };
     timer->stop();
+    */
+    qDebug() << "Timer běží:" << QDateTime::currentDateTime();
+
+    if (QDateTime::currentDateTime() >= studyTime) {
+        QMessageBox::information(this, "Test", "Čas!");
+        timer->stop();
+    }
 }
 
